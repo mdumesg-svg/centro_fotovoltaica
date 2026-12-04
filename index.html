@@ -32,7 +32,6 @@
         .sys-title { display: flex; align-items: center; gap: 16px; }
         .sys-title h1 { font-size: 1.3rem; font-weight: 800; color: var(--text-main); }
         
-       
         .visitor-counter { display: flex; align-items: center; gap: 6px; background: rgba(59, 130, 246, 0.1); border: 1px solid var(--border-focus); padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--border-focus); }
 
         .sys-status-bar { display: flex; align-items: center; gap: 16px; font-size: 0.88rem; font-family: 'JetBrains Mono', monospace; font-weight: 700; }
@@ -54,6 +53,10 @@
         @media (max-width: 600px) { .metrics-grid { grid-template-columns: 1fr; } }
         .metric-card { background: var(--card-bg); border: 2px solid var(--border-color); border-radius: 10px; padding: 18px; position: relative; box-shadow: 0 4px 12px var(--node-shadow); }
         .metric-card::before { content: ''; position: absolute; top: 0; left: 0; width: 5px; height: 100%; background: var(--border-focus); border-top-left-radius: 10px; border-bottom-left-radius: 10px; }
+        .metric-card.card-purple::before { background: var(--purple); }
+        .metric-card.card-success::before { background: var(--success); }
+        .metric-card.card-warning::before { background: var(--warning); }
+        .metric-card.card-danger::before { background: var(--danger); }
         .metric-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
         .metric-title { font-size: 0.8rem; font-weight: 800; text-transform: uppercase; color: var(--text-secondary); }
         .metric-value-box { display: flex; align-items: baseline; gap: 6px; }
@@ -80,7 +83,6 @@
         
         .locked-controls { pointer-events: none; opacity: 0.5; filter: grayscale(40%); }
 
-        
         .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(4px); display: flex; justify-content: center; align-items: center; z-index: 1000; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
         .modal-overlay.active { opacity: 1; pointer-events: auto; }
         .modal-card { background: var(--panel-bg); border: 2px solid var(--border-focus); border-radius: 12px; padding: 24px; width: 340px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); display: flex; flex-direction: column; gap: 16px; transform: scale(0.9); transition: transform 0.3s ease; }
@@ -115,7 +117,6 @@
 </head>
 <body>
 
-    
     <div id="admin-modal" class="modal-overlay">
         <div class="modal-card">
             <div class="modal-header">
@@ -170,22 +171,28 @@
         <div class="main-dashboard-grid">
             <div class="left-controls-section">
                 <div class="metrics-grid">
-                    <div class="metric-card" style="border-left-color: var(--purple);">
-                        <div class="metric-header"><span class="metric-title">Consumo Batería DC</span><i class="fa-solid fa-car-battery"></i></div>
-                        <div class="metric-value-box"><span class="metric-value" id="val-bat-power">0.00</span><span class="metric-unit">W</span></div>
-                        <div class="metric-footer"><span id="val-bat-current">I_descarga: 0 mA</span><span>Reserva</span></div>
+                    <div class="metric-card card-success">
+                        <div class="metric-header"><span class="metric-title">Carga Panel a Batería</span><i class="fa-solid fa-solar-panel"></i></div>
+                        <div class="metric-value-box"><span class="metric-value" id="val-bat-charge">0.00</span><span class="metric-unit">W</span></div>
+                        <div class="metric-footer"><span id="val-bat-flow">Estado: INACTIVA</span><span id="val-bat-volts">0.00 V</span></div>
                     </div>
 
-                    <div class="metric-card" style="border-left-color: var(--warning);">
+                    <div class="metric-card card-purple">
+                        <div class="metric-header"><span class="metric-title">Descarga Batería DC</span><i class="fa-solid fa-car-battery"></i></div>
+                        <div class="metric-value-box"><span class="metric-value" id="val-bat-power">0.00</span><span class="metric-unit">W</span></div>
+                        <div class="metric-footer"><span id="val-bat-current">Corriente: 0 mA</span><span>Reserva</span></div>
+                    </div>
+
+                    <div class="metric-card card-warning">
                         <div class="metric-header"><span class="metric-title">Monitoreo Red AC</span><i class="fa-solid fa-bolt"></i></div>
                         <div class="metric-value-box"><span class="metric-value" id="val-volts">--</span><span class="metric-unit">V</span></div>
                         <div class="metric-footer"><span id="val-power">Potencia: 0.00 W</span><span>Principal</span></div>
                     </div>
 
-                    <div class="metric-card" style="border-left-color: var(--danger); grid-column: span 2;">
+                    <div class="metric-card card-danger">
                         <div class="metric-header"><span class="metric-title">Temperatura Ambiente</span><i class="fa-solid fa-temperature-half"></i></div>
                         <div class="metric-value-box"><span class="metric-value" id="val-temp">--</span><span class="metric-unit">°C</span></div>
-                        <div class="metric-footer"><span>Sensor Térmico</span><span>Control Automático</span></div>
+                        <div class="metric-footer"><span id="val-humidity">Humedad: -- %</span><span>Control Térmico</span></div>
                     </div>
                 </div>
 
@@ -240,7 +247,7 @@
 
         <div class="charts-grid">
             <div class="chart-card">
-                <div class="chart-header"><i class="fa-solid fa-chart-line" style="color: var(--purple);"></i> Potencia (Batería vs Red)</div>
+                <div class="chart-header"><i class="fa-solid fa-chart-line" style="color: var(--purple);"></i> Potencia (Carga Panel vs Descarga Batería vs Red)</div>
                 <div class="canvas-container"><canvas id="chartPower"></canvas></div>
             </div>
             <div class="chart-card">
@@ -266,7 +273,6 @@
         let lastPacketTime = Date.now();
         const connectionTimeout = 6000;
 
-        
         function initVisitorCounter() {
             let currentViews = parseInt(localStorage.getItem('scada_active_users') || '0');
             currentViews += 1;
@@ -279,7 +285,6 @@
                 localStorage.setItem('scada_active_users', views);
             });
 
-         
             window.addEventListener('storage', (e) => {
                 if (e.key === 'scada_active_users') {
                     document.getElementById('visitor-count').innerText = e.newValue || '1';
@@ -288,7 +293,6 @@
         }
         initVisitorCounter();
 
-    
         function openAdminModal() {
             if (!isAdminLoggedIn) {
                 document.getElementById('admin-modal').classList.add('active');
@@ -296,7 +300,6 @@
                 document.getElementById('admin-pass-input').value = '';
                 document.getElementById('admin-user-input').focus();
             } else {
-               
                 isAdminLoggedIn = false;
                 document.getElementById('actuators-control-container').classList.add('locked-controls');
                 const btnAdmin = document.getElementById('btn-admin-login');
@@ -343,7 +346,8 @@
         const chartPower = new Chart(ctxPower, {
             type: 'line',
             data: { labels: [], datasets: [
-                { label: 'Batería (W)', data: [], borderColor: '#8b5cf6', fill: true, backgroundColor: 'rgba(139,92,246,0.1)' },
+                { label: 'Carga Panel (W)', data: [], borderColor: '#10b981', fill: true, backgroundColor: 'rgba(16,185,129,0.12)' },
+                { label: 'Descarga Batería (W)', data: [], borderColor: '#8b5cf6', fill: true, backgroundColor: 'rgba(139,92,246,0.1)' },
                 { label: 'Red (W)', data: [], borderColor: '#f59e0b', borderDash: [3,3] }
             ]},
             options: { responsive: true, maintainAspectRatio: false }
@@ -403,24 +407,42 @@
             updateFanRelayUI();
             updateFlowDiagram();
 
-            document.getElementById('val-temp').innerText = data.temp.toFixed(1);
-            document.getElementById('val-volts').innerText = data.volts.toFixed(2);
-            document.getElementById('val-power').innerText = `Potencia: ${data.power.toFixed(1)} mW`;
-            document.getElementById('val-bat-power').innerText = (data.batPower / 1000.0).toFixed(2);
-            document.getElementById('val-bat-current').innerText = `I_descarga: ${data.batCurrent.toFixed(0)} mA`;
+            const chargeW = typeof data.batChargeW === 'number'
+                ? data.batChargeW
+                : (data.batCurrent > 1.0 ? (data.batVolts * (data.batCurrent / 1000.0)) : 0.0);
+
+            const dischargeW = typeof data.batDischargeW === 'number'
+                ? data.batDischargeW
+                : (data.batCurrent < -1.0 ? (data.batVolts * (Math.abs(data.batCurrent) / 1000.0)) : 0.0);
+
+            const batFlow = data.batFlow || (chargeW > 0 ? 'CARGANDO' : (dischargeW > 0 ? 'DESCARGANDO' : 'INACTIVA'));
+
+            document.getElementById('val-bat-charge').innerText = chargeW.toFixed(2);
+            document.getElementById('val-bat-flow').innerText = `Estado: ${batFlow}`;
+            document.getElementById('val-bat-volts').innerText = `${(data.batVolts || 0).toFixed(2)} V`;
+
+            document.getElementById('val-bat-power').innerText = dischargeW.toFixed(2);
+            document.getElementById('val-bat-current').innerText = `Corriente: ${(data.batCurrent || 0).toFixed(0)} mA`;
+
+            document.getElementById('val-temp').innerText = (data.temp || 0).toFixed(1);
+            document.getElementById('val-humidity').innerText = `Humedad: ${(data.humidity || 0).toFixed(0)} %`;
+            document.getElementById('val-volts').innerText = (data.volts || 0).toFixed(2);
+            document.getElementById('val-power').innerText = `Potencia: ${((data.power || 0) / 1000.0).toFixed(2)} W`;
 
             const timeLabel = new Date().toLocaleTimeString();
             chartPower.data.labels.push(timeLabel);
-            chartPower.data.datasets[0].data.push(data.batPower / 1000.0);
-            chartPower.data.datasets[1].data.push(data.power / 1000.0);
+            chartPower.data.datasets[0].data.push(chargeW);
+            chartPower.data.datasets[1].data.push(dischargeW);
+            chartPower.data.datasets[2].data.push((data.power || 0) / 1000.0);
 
             chartClimate.data.labels.push(timeLabel);
-            chartClimate.data.datasets[0].data.push(data.temp);
+            chartClimate.data.datasets[0].data.push(data.temp || 0);
 
             if (chartPower.data.labels.length > historyLength) {
                 chartPower.data.labels.shift();
                 chartPower.data.datasets[0].data.shift();
                 chartPower.data.datasets[1].data.shift();
+                chartPower.data.datasets[2].data.shift();
                 chartClimate.data.labels.shift();
                 chartClimate.data.datasets[0].data.shift();
             }
