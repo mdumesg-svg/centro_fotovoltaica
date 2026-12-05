@@ -33,7 +33,7 @@
         header { background: var(--panel-bg); border: 2px solid var(--border-color); border-radius: 10px; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; box-shadow: 0 4px 12px var(--node-shadow); }
         .sys-title { display: flex; align-items: center; gap: 16px; }
         .sys-title h1 { font-size: 1.3rem; font-weight: 800; color: var(--text-main); }
-        
+
         .visitor-counter { display: flex; align-items: center; gap: 6px; background: rgba(59, 130, 246, 0.1); border: 1px solid var(--border-focus); padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--border-focus); }
 
         .sys-status-bar { display: flex; align-items: center; gap: 16px; font-size: 0.88rem; font-family: 'JetBrains Mono', monospace; font-weight: 700; }
@@ -41,10 +41,10 @@
         .status-pill.connected { background: rgba(16, 185, 129, 0.15); border-color: var(--success); color: var(--success); }
         .indicator-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--danger); box-shadow: 0 0 8px var(--danger); }
         .status-pill.connected .indicator-dot { background: var(--success); box-shadow: 0 0 8px var(--success); }
-        
+
         .btn-admin { background: rgba(59, 130, 246, 0.15); border: 2px solid var(--border-focus); color: var(--text-main); padding: 6px 14px; border-radius: 6px; cursor: pointer; font-weight: 700; display: flex; align-items: center; gap: 6px; font-size: 0.85rem; }
         .btn-admin.logged-in { background: rgba(16, 185, 129, 0.2); border-color: var(--success); color: var(--success); }
-        
+
         .btn-theme-toggle { background: var(--card-bg); border: 2px solid var(--border-color); color: var(--warning); width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 1.25rem; }
         .grid-status-alert { display: flex; justify-content: space-between; align-items: center; background: rgba(16, 185, 129, 0.12); border: 2px solid var(--success); padding: 14px 20px; border-radius: 8px; font-size: 0.92rem; font-weight: 700; color: var(--success); }
         .grid-status-alert.outage { background: rgba(239, 68, 68, 0.15); border-color: var(--danger); color: var(--danger); }
@@ -82,15 +82,14 @@
         .btn-action-scada { width: 100%; padding: 11px; border: none; border-radius: 6px; font-size: 0.85rem; font-weight: 800; cursor: pointer; background: var(--primary); color: white; display: flex; justify-content: center; align-items: center; gap: 8px; }
         .btn-action-scada.danger { background: var(--danger); }
         .btn-action-scada.purple { background: var(--purple); }
-        .btn-action-scada.success { background: var(--success); }
         .btn-action-scada:disabled { opacity: 0.4; cursor: not-allowed; }
-        
+
         .locked-controls { pointer-events: none; opacity: 0.5; filter: grayscale(40%); }
 
         .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(5px); display: flex; justify-content: center; align-items: center; z-index: 1000; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; padding: 16px; }
         .modal-overlay.active { opacity: 1; pointer-events: auto; }
         .modal-card { background: var(--panel-bg); border: 2px solid var(--border-focus); border-radius: 12px; padding: 24px; width: 340px; max-width: 100%; box-shadow: 0 15px 35px rgba(0,0,0,0.65); display: flex; flex-direction: column; gap: 16px; transform: scale(0.92); transition: transform 0.25s ease; }
-        .modal-card.modal-export { width: 460px; }
+        .modal-card.modal-export { width: 470px; }
         .modal-overlay.active .modal-card { transform: scale(1); }
         .modal-header { font-size: 1.05rem; font-weight: 800; display: flex; align-items: center; justify-content: space-between; color: var(--text-main); border-bottom: 2px solid var(--border-color); padding-bottom: 12px; }
         .modal-header-title { display: flex; align-items: center; gap: 10px; }
@@ -208,11 +207,11 @@
                         </div>
                         <div class="export-var-item selected" id="var-card-solar" onclick="toggleSingleExportVar('solar')">
                             <input type="checkbox" id="chk-var-solar" checked onclick="event.stopPropagation(); toggleSingleExportVar('solar');">
-                            <span>Carga Panel / Estabilidad</span>
+                            <span>Carga / Voltaje / Estabilidad</span>
                         </div>
                         <div class="export-var-item selected" id="var-card-grid" onclick="toggleSingleExportVar('grid')">
                             <input type="checkbox" id="chk-var-grid" checked onclick="event.stopPropagation(); toggleSingleExportVar('grid');">
-                            <span>Consumo Red AC</span>
+                            <span>Red AC / Fuente Activa</span>
                         </div>
                         <div class="export-var-item selected" id="var-card-bat" onclick="toggleSingleExportVar('bat')">
                             <input type="checkbox" id="chk-var-bat" checked onclick="event.stopPropagation(); toggleSingleExportVar('bat');">
@@ -244,7 +243,7 @@
             <div class="sys-title">
                 <i class="fa-solid fa-server" style="color: var(--primary);"></i>
                 <h1>SISTEMA SCADA ENERGÉTICO</h1>
-                
+
                 <div class="visitor-counter" title="Usuarios viendo la página actualmente">
                     <i class="fa-solid fa-users"></i> En línea: <span id="visitor-count">1</span>
                 </div>
@@ -363,16 +362,16 @@
         <div class="scada-panel">
             <div class="panel-heading">
                 <div class="panel-heading-title">
-                    <i class="fa-solid fa-table-list" style="color: var(--primary);"></i>
-                    <span>Registro Histórico de Telemetría (Muestreo cada 4.5s)</span>
+                    <i class="fa-solid fa-list-check" style="color: var(--primary);"></i>
+                    <span>REGISTRO DE ESTABILIDAD Y CONSUMOS (MUESTREO CADA 4.5 S)</span>
                 </div>
                 <div class="table-actions-bar">
-                    <span class="record-counter-badge">Registros: <strong id="table-total-count">0</strong></span>
+                    <span class="record-counter-badge">REGISTROS: <strong id="table-total-count">0</strong></span>
                     <button type="button" class="btn-clear-table" onclick="clearTelemetryLog()">
                         <i class="fa-solid fa-trash-can"></i> Limpiar
                     </button>
                     <button type="button" class="btn-download-table" onclick="openExportModal()">
-                        <i class="fa-solid fa-file-arrow-down"></i> Descargar Datos
+                        <i class="fa-solid fa-file-arrow-down"></i> Descargar Reporte
                     </button>
                 </div>
             </div>
@@ -382,17 +381,20 @@
                     <thead>
                         <tr>
                             <th>#</th>
-                            <th>Hora</th>
-                            <th>Carga Panel (W)</th>
-                            <th>Estabilidad Carga</th>
-                            <th>Consumo Red AC (W)</th>
-                            <th>Consumo Batería DC (W)</th>
-                            <th>Temperatura (°C)</th>
+                            <th>HORA</th>
+                            <th>CARGA PANEL (W)</th>
+                            <th>VOLTAJE BAT (V)</th>
+                            <th>ESTABILIDAD DE CARGA</th>
+                            <th>CONSUMO BATERÍA (W)</th>
+                            <th>CONSUMO RED AC (W)</th>
+                            <th>VOLTAJE RED (V)</th>
+                            <th>FUENTE ACTIVA</th>
+                            <th>TEMPERATURA (°C)</th>
                         </tr>
                     </thead>
                     <tbody id="telemetry-table-body">
                         <tr>
-                            <td colspan="7" class="empty-table-msg">Esperando datos del sistema para iniciar el muestreo cada 4.5 segundos...</td>
+                            <td colspan="10" class="empty-table-msg">Esperando datos del sistema para iniciar el muestreo cada 4.5 segundos...</td>
                         </tr>
                     </tbody>
                 </table>
@@ -519,7 +521,7 @@
             if (topic === topicStatus) {
                 try {
                     const data = JSON.parse(message.toString());
-                    lastPacketTime = Date.now(); 
+                    lastPacketTime = Date.now();
                     processRealData(data);
                 } catch(e) {
                     console.error("Error al procesar datos:", e);
@@ -552,16 +554,16 @@
             }
 
             if (currentChargeW <= 0.05) {
-                return { label: 'SIN CARGA (0%)', cssClass: 'stability-idle', pct: 0 };
+                return { label: 'SIN CARGA (0%)', cssClass: 'stability-idle' };
             }
 
             if (recentChargeSamples.length < 2) {
-                return { label: 'ESTABLE (100%)', cssClass: 'stability-stable', pct: 100 };
+                return { label: 'ESTABLE (100%)', cssClass: 'stability-stable' };
             }
 
             const avg = recentChargeSamples.reduce((acc, v) => acc + v, 0) / recentChargeSamples.length;
             if (avg <= 0.05) {
-                return { label: 'SIN CARGA (0%)', cssClass: 'stability-idle', pct: 0 };
+                return { label: 'SIN CARGA (0%)', cssClass: 'stability-idle' };
             }
 
             const maxDiff = Math.max(...recentChargeSamples.map(v => Math.abs(v - avg)));
@@ -569,9 +571,9 @@
             const stabilityPct = Math.max(0, Math.min(100, Math.round(100 - variationPct)));
 
             if (stabilityPct >= 85) {
-                return { label: `ESTABLE (${stabilityPct}%)`, cssClass: 'stability-stable', pct: stabilityPct };
+                return { label: `ESTABLE (${stabilityPct}%)`, cssClass: 'stability-stable' };
             }
-            return { label: `FLUCTUANTE (${stabilityPct}%)`, cssClass: 'stability-fluct', pct: stabilityPct };
+            return { label: `FLUCTUANTE (${stabilityPct}%)`, cssClass: 'stability-fluct' };
         }
 
         function recordTelemetryRow() {
@@ -580,15 +582,19 @@
 
             const stability = calculateChargeStability(latestTelemetry.chargeW);
             const now = new Date();
+
             const entry = {
                 id: telemetryLogs.length + 1,
                 time: now.toLocaleTimeString(),
                 date: now.toLocaleDateString(),
                 chargeW: latestTelemetry.chargeW,
+                batVolts: latestTelemetry.batVolts,
                 stabilityLabel: stability.label,
                 stabilityClass: stability.cssClass,
-                gridW: latestTelemetry.gridW,
                 batW: latestTelemetry.dischargeW,
+                gridW: latestTelemetry.gridW,
+                gridVolts: latestTelemetry.gridVolts,
+                activeSource: isBatteryRelayActive ? 'BATERÍA DC' : 'RED AC',
                 tempC: latestTelemetry.temp
             };
 
@@ -604,7 +610,7 @@
             document.getElementById('table-total-count').innerText = telemetryLogs.length;
 
             if (telemetryLogs.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="7" class="empty-table-msg">No hay registros almacenados. Esperando muestreo cada 4.5 segundos...</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="10" class="empty-table-msg">No hay registros almacenados. Esperando muestreo cada 4.5 segundos...</td></tr>';
                 return;
             }
 
@@ -613,11 +619,14 @@
                 <tr>
                     <td>${row.id}</td>
                     <td>${row.time}</td>
-                    <td>${row.chargeW.toFixed(2)} W</td>
+                    <td style="color: var(--success); font-weight: 700;">${row.chargeW.toFixed(2)} W</td>
+                    <td>${row.batVolts.toFixed(2)} V</td>
                     <td><span class="stability-pill ${row.stabilityClass}">${row.stabilityLabel}</span></td>
-                    <td>${row.gridW.toFixed(2)} W</td>
-                    <td>${row.batW.toFixed(2)} W</td>
-                    <td>${row.tempC.toFixed(1)} °C</td>
+                    <td style="color: var(--purple); font-weight: 700;">${row.batW.toFixed(2)} W</td>
+                    <td style="color: var(--warning); font-weight: 700;">${row.gridW.toFixed(2)} W</td>
+                    <td>${row.gridVolts.toFixed(1)} V</td>
+                    <td style="font-weight: 800;">${row.activeSource}</td>
+                    <td style="color: var(--danger); font-weight: 700;">${row.tempC.toFixed(1)} °C</td>
                 </tr>
             `).join('');
         }
@@ -697,31 +706,31 @@
                 ? telemetryLogs
                 : telemetryLogs.slice(-selectedExportCount);
 
-            const headers = ['Registro', 'Fecha', 'Hora'];
+            const headers = ['#', 'Fecha', 'Hora'];
             if (includeSolar) {
-                headers.push('Carga Panel (W)', 'Estabilidad Carga');
-            }
-            if (includeGrid) {
-                headers.push('Consumo Red AC (W)');
+                headers.push('Carga Panel (W)', 'Voltaje Bat (V)', 'Estabilidad de Carga');
             }
             if (includeBat) {
                 headers.push('Consumo Bateria DC (W)');
             }
+            if (includeGrid) {
+                headers.push('Consumo Red AC (W)', 'Voltaje Red (V)', 'Fuente Activa');
+            }
             if (includeTemp) {
-                headers.push('Temperatura (C)');
+                headers.push('Temperatura (°C)');
             }
 
             const csvLines = [headers.join(';')];
             rowsToExport.forEach(item => {
                 const line = [item.id, item.date, item.time];
                 if (includeSolar) {
-                    line.push(item.chargeW.toFixed(2), `"${item.stabilityLabel}"`);
-                }
-                if (includeGrid) {
-                    line.push(item.gridW.toFixed(2));
+                    line.push(item.chargeW.toFixed(2), item.batVolts.toFixed(2), `"${item.stabilityLabel}"`);
                 }
                 if (includeBat) {
                     line.push(item.batW.toFixed(2));
+                }
+                if (includeGrid) {
+                    line.push(item.gridW.toFixed(2), item.gridVolts.toFixed(1), `"${item.activeSource}"`);
                 }
                 if (includeTemp) {
                     line.push(item.tempC.toFixed(1));
@@ -764,12 +773,16 @@
                 : (data.batCurrent < -1.0 ? (data.batVolts * (Math.abs(data.batCurrent) / 1000.0)) : 0.0);
 
             const gridW = (data.power || 0) / 1000.0;
+            const batVolts = data.batVolts || 0;
+            const gridVolts = data.volts || 0;
             const tempVal = data.temp || 0;
 
             latestTelemetry = {
                 chargeW,
                 dischargeW,
                 gridW,
+                batVolts,
+                gridVolts,
                 temp: tempVal
             };
 
@@ -777,14 +790,14 @@
 
             document.getElementById('val-bat-charge').innerText = chargeW.toFixed(2);
             document.getElementById('val-bat-flow').innerText = `Estado: ${batFlow}`;
-            document.getElementById('val-bat-volts').innerText = `${(data.batVolts || 0).toFixed(2)} V`;
+            document.getElementById('val-bat-volts').innerText = `${batVolts.toFixed(2)} V`;
 
             document.getElementById('val-bat-power').innerText = dischargeW.toFixed(2);
             document.getElementById('val-bat-current').innerText = `Corriente: ${(data.batCurrent || 0).toFixed(0)} mA`;
 
             document.getElementById('val-temp').innerText = tempVal.toFixed(1);
             document.getElementById('val-humidity').innerText = `Humedad: ${(data.humidity || 0).toFixed(0)} %`;
-            document.getElementById('val-volts').innerText = (data.volts || 0).toFixed(2);
+            document.getElementById('val-volts').innerText = gridVolts.toFixed(2);
             document.getElementById('val-power').innerText = `Potencia: ${gridW.toFixed(2)} W`;
 
             const timeLabel = new Date().toLocaleTimeString();
@@ -863,7 +876,7 @@
                     btn.innerHTML = "ENCENDER VENTILADOR"; btn.className = "btn-action-scada";
                 }
             }
-            
+
             if (fanMode === 'auto') {
                 btn.innerHTML = "CONTROL AUTOMÁTICO (°C)";
                 btn.className = "btn-action-scada";
